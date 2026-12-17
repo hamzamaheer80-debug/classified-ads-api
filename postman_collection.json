@@ -6,7 +6,7 @@
   "variable": [
     {
       "key": "baseUrl",
-      "value": "http://localhost:5000"
+      "value": "https://classified-ads-api-production.up.railway.app"
     },
     {
       "key": "adminEmail",

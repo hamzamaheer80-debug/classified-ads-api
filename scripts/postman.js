@@ -4,7 +4,7 @@ const fs = require('fs');
 const base = (process.argv[2] || '').replace(/\/$/, '');
 const { ADMIN_EMAIL, ADMIN_PASSWORD } = process.env;
 if (!base || !ADMIN_EMAIL || !ADMIN_PASSWORD) {
-  console.error('Set ADMIN_EMAIL and ADMIN_PASSWORD in .env, then: node scripts/postman.js https://your-app.up.railway.app');
+  console.error('Set ADMIN_EMAIL and ADMIN_PASSWORD in .env, then: node scripts/postman.js https://classified-ads-api-production.up.railway.app');
   process.exit(1);
 }
 const adminEmail = ADMIN_EMAIL.trim().toLowerCase();

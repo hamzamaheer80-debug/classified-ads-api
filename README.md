@@ -2,6 +2,8 @@
 
 Node.js, Express 5, MongoDB (Mongoose), and JWT.
 
+**Live API:** `https://classified-ads-api-production.up.railway.app`
+
 ## Features
 
 JWT registration/login, profile management, public categories with admin-managed subcategories, ads CRUD with ownership checks, favorites, search/filter/sort, pagination, request validation, and centralized error handling.
@@ -28,8 +30,8 @@ The account registered with `ADMIN_EMAIL` receives the admin role only when regi
    - `ADMIN_PASSWORD` — strong password for the initial administrator registration.
    - `NODE_ENV=production` — recommended for production.
 4. Railway uses `npm start`; `railway.json` configures the health check at `/`. The API listens on Railway's injected `PORT`.
-5. Once the health check succeeds, register the administrator once with `POST https://<your-domain>/api/auth/register`, using the configured email and password. Do not include production credentials in source control or the Postman collection.
-6. Import `postman_collection.json` into Postman and set `baseUrl` to `https://<your-domain>`.
+5. Once the health check succeeds, register the administrator once with `POST https://classified-ads-api-production.up.railway.app/api/auth/register`, using the configured email and password. Do not include production credentials in source control or the Postman collection.
+6. Import `postman_collection.json` into Postman; its `baseUrl` is set to the deployed service.
 
 The service exits on startup if the database connection fails, so check the Railway deploy logs and database network/credentials if the health check does not pass.
 
@@ -38,7 +40,7 @@ The service exits on startup if the database connection fails, so check the Rail
 Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in your local `.env`, ensure that the target API is using a test database, then run:
 
 ```sh
-npm run test:api -- https://<your-domain>
+npm run test:api -- https://classified-ads-api-production.up.railway.app
 ```
 
 The runner exercises the health check, registration/login, profile read/update, authorization failures, category create/read/update/delete, ad create/read/update/delete, search/filter/pagination, and favorites add/read/remove. It checks expected HTTP statuses and response success flags, reports failures, and refreshes `postman_collection.json` with the executed requests and Postman assertions. The test account is retained because there is no user deletion endpoint; created ads and categories are removed during the run. Use a disposable database when running against a deployed service.
